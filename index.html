@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PlayBX Mobile Blue Panel</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+:root{
+    --main:#2f7cff;
+    --bg:#050505;
+    --card:#0d0d0d;
+    --soft:#141414;
+    --text:#ffffff;
+    --sub:#8a8a8a;
+}
+
+body{
+    background:#000;
+    color:var(--text);
+    padding:14px;
+}
+
+.container{
+    max-width:430px;
+    margin:auto;
+}
+
+/* TOPO */
+.top{
+    background:#080808;
+    border:1px solid #151515;
+    border-radius:18px;
+    padding:18px;
+    margin-bottom:14px;
+    box-shadow:0 0 20px rgba(47,124,255,.08);
+}
+
+.logo{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.logo h1{
+    font-size:28px;
+    color:var(--main);
+    text-shadow:0 0 10px rgba(47,124,255,.4);
+}
+
+.online{
+    font-size:14px;
+    color:#cfcfcf;
+}
+
+.online::before{
+    content:"● ";
+    color:var(--main);
+}
+
+/* TABS */
+.tabs{
+    display:flex;
+    gap:10px;
+    margin-top:18px;
+    overflow:auto;
+}
+
+.tab{
+    background:#101010;
+    border:1px solid #1a1a1a;
+    padding:12px 18px;
+    border-radius:14px;
+    white-space:nowrap;
+    font-size:14px;
+}
+
+.tab.active{
+    background:rgba(47,124,255,.08);
+    border:1px solid rgba(47,124,255,.25);
+    color:var(--main);
+}
+
+/* CARD */
+.section{
+    margin-top:14px;
+}
+
+.section-title{
+    font-size:18px;
+    margin-bottom:14px;
+    padding-left:4px;
+}
+
+.item{
+    background:var(--card);
+    border:1px solid #171717;
+    border-radius:18px;
+    padding:16px;
+    margin-bottom:12px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.left{
+    display:flex;
+    flex-direction:column;
+    gap:6px;
+}
+
+.left h3{
+    font-size:18px;
+}
+
+.left p{
+    font-size:13px;
+    color:var(--sub);
+}
+
+/* SWITCH */
+.switch{
+    position:relative;
+    width:54px;
+    height:30px;
+}
+
+.switch input{
+    display:none;
+}
+
+.slider{
+    position:absolute;
+    inset:0;
+    background:#222;
+    border-radius:999px;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.slider::before{
+    content:"";
+    position:absolute;
+    width:22px;
+    height:22px;
+    left:4px;
+    top:4px;
+    background:white;
+    border-radius:50%;
+    transition:.3s;
+}
+
+.switch input:checked + .slider{
+    background:var(--main);
+}
+
+.switch input:checked + .slider::before{
+    transform:translateX(24px);
+}
+
+/* RANGE */
+.range-box{
+    background:var(--card);
+    border:1px solid #171717;
+    border-radius:18px;
+    padding:16px;
+    margin-bottom:12px;
+}
+
+.range-box label{
+    display:block;
+    margin-bottom:10px;
+    font-size:15px;
+}
+
+.value{
+    float:right;
+    color:var(--main);
+    font-weight:bold;
+}
+
+input[type=range]{
+    width:100%;
+    accent-color:var(--main);
+}
+
+/* BTN */
+.inject{
+    width:100%;
+    border:none;
+    padding:16px;
+    border-radius:16px;
+    background:linear-gradient(90deg,#0066ff,#2f7cff);
+    color:#fff;
+    font-size:16px;
+    font-weight:bold;
+    margin-top:10px;
+    cursor:pointer;
+}
+
+.status{
+    margin-top:12px;
+    text-align:center;
+    color:#aaa;
+    font-size:14px;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+
+    <div class="top">
+        <div class="logo">
+            <h1>PLAYBX</h1>
+            <div class="online">Online</div>
+        </div>
+
+        <div class="tabs">
+            <div class="tab active">Mira</div>
+            <div class="tab">Ajustes</div>
+            <div class="tab">Funções</div>
+            <div class="tab">Outros</div>
+        </div>
+    </div>
+
+    <div class="section">
+        <div class="section-title">Aprimoramento de Mira</div>
+
+        <div class="item">
+            <div class="left">
+                <h3>Silent 30%</h3>
+                <p>Precisão automática no alvo</p>
+            </div>
+            <label class="switch">
+                <input type="checkbox">
+                <span class="slider"></span>
+            </label>
+        </div>
+
+        <div class="item">
+            <div class="left">
+                <h3>Aimlock</h3>
+                <p>Travamento preciso no alvo</p>
+            </div>
+            <label class="switch">
+                <input type="checkbox">
+                <span class="slider"></span>
+            </label>
+        </div>
+
+        <div class="item">
+            <div class="left">
+                <h3>No Recoil 15%</h3>
+                <p>Controle automático de recuo</p>
+            </div>
+            <label class="switch">
+                <input type="checkbox">
+                <span class="slider"></span>
+            </label>
+        </div>
+
+        <div class="item">
+            <div class="left">
+                <h3>Aimtrick</h3>
+                <p>Movimento inteligente de mira</p>
+            </div>
+            <label class="switch">
+                <input type="checkbox">
+                <span class="slider"></span>
+            </label>
+        </div>
+
+        <div class="item">
+            <div class="left">
+                <h3>FOV Boost</h3>
+                <p>Campo de visão otimizado</p>
+            </div>
+            <label class="switch">
+                <input type="checkbox">
+                <span class="slider"></span>
+            </label>
+        </div>
+
+        <div class="item">
+            <div class="left">
+                <h3>Fast Scope</h3>
+                <p>Velocidade rápida na mira</p>
+            </div>
+            <label class="switch">
+                <input type="checkbox">
+                <span class="slider"></span>
+            </label>
+        </div>
+
+        <div class="item">
+            <div class="left">
+                <h3>Otimização Full</h3>
+                <p>Performance avançada geral</p>
+            </div>
+            <label class="switch">
+                <input type="checkbox">
+                <span class="slider"></span>
+            </label>
+        </div>
+
+        <div class="range-box">
+            <label>
+                Aimlock Power
+                <span class="value" id="aimValue">15</span>
+            </label>
+            <input type="range"
+                   min="0"
+                   max="30"
+                   value="15"
+                   oninput="updateValue('aimValue', this.value)">
+        </div>
+
+        <div class="range-box">
+            <label>
+                No Recoil Power
+                <span class="value" id="recoilValue">8</span>
+            </label>
+            <input type="range"
+                   min="0"
+                   max="15"
+                   value="8"
+                   oninput="updateValue('recoilValue', this.value)">
+        </div>
+
+        <button class="inject" onclick="injectCode()">
+            INJETAR CÓDIGOS
+        </button>
+
+        <div class="status" id="status">
+            aguardando injeção...
+        </div>
+    </div>
+
+</div>
+
+<script>
+function updateValue(id, value){
+    document.getElementById(id).innerText = value;
+}
+
+function injectCode(){
+    const status = document.getElementById("status");
+    status.innerHTML = "injeção iniciada...";
+
+    setTimeout(() => {
+        status.innerHTML = "códigos injetados com sucesso ✓";
+    }, 1800);
+}
+</script>
+
+</body>
+</html>
